@@ -1,0 +1,33 @@
+<view class="container">
+  <view class="point-name">{{pointName || '加载中...'}}</view>
+
+  <view class="result-section">
+    <text class="section-title">巡检结果</text>
+    <view class="result-btns">
+      <view class="result-btn {{result === 'normal' ? 'active' : ''}}" data-result="normal" bindtap="selectResult">✓ 正常</view>
+      <view class="result-btn {{result === 'hazard' ? 'active hazard' : ''}}" data-result="hazard" bindtap="selectResult">⚠ 发现隐患</view>
+    </view>
+  </view>
+
+  <view class="photo-section">
+    <text class="section-title">现场照片（{{photos.length}}/3）</text>
+    <view class="photo-grid">
+      <view class="photo-item" wx:for="{{photos}}" wx:key="*this">
+        <image src="{{item}}" mode="aspectFill" bindtap="previewPhoto" data-idx="{{index}}" />
+        <view class="photo-del" data-idx="{{index}}" catchtap="removePhoto">×</view>
+      </view>
+      <view class="photo-add" wx:if="{{photos.length < 3}}" bindtap="choosePhoto">+</view>
+    </view>
+  </view>
+
+  <view class="remark-section">
+    <text class="section-title">备注</text>
+    <textarea class="remark-input" placeholder="可选填写备注" value="{{remark}}" bindinput="onRemarkInput" />
+  </view>
+
+  <view class="gps-info" wx:if="{{lng}}">
+    <text>定位：{{lng}}, {{lat}}</text>
+  </view>
+
+  <button class="submit-btn" type="primary" loading="{{submitting}}" bindtap="submit">提交巡检</button>
+</view>

@@ -1,0 +1,9 @@
+<view class="container">
+  <view class="scan-area" bindtap="scanQR">
+    <text class="scan-icon">📷</text>
+    <text class="scan-text">点击扫码巡检</text>
+  </view>
+  <view class="point-info" wx:if="{{pointName}}">
+    <text>当前点位：{{pointName}}</text>
+  </view>
+</view>

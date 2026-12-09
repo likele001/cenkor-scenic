@@ -1,0 +1,8 @@
+.container { padding: 40rpx; }
+.scan-area {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: #1890ff; border-radius: 16rpx; padding: 120rpx 0; margin-bottom: 30rpx;
+}
+.scan-icon { font-size: 80rpx; margin-bottom: 20rpx; }
+.scan-text { color: #fff; font-size: 32rpx; }
+.point-info { text-align: center; color: #666; font-size: 28rpx; }

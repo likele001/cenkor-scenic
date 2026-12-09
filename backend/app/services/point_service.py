@@ -127,3 +127,29 @@ def list_points(
         out.last_inspected_at = last
         result.append(out)
     return PointListOut(total=total, list=result)
+
+
+def get_point_detail(db: Session, point_id: int) -> Point:
+    point = db.query(Point).filter(Point.id == point_id, Point.deleted_at.is_(None)).first()
+    if not point:
+        raise NotFoundException("Point not found")
+    return point
+
+
+def resolve_qr_token(db: Session, token: str) -> dict:
+    point = db.query(Point).filter(Point.qr_token == token, Point.deleted_at.is_(None)).first()
+    if not point:
+        raise NotFoundException("Invalid QR code")
+    cat = db.query(PointCategory).filter(PointCategory.id == point.category_id).first()
+    return {
+        "code": 0,
+        "msg": "ok",
+        "data": {
+            "id": point.id,
+            "name": point.name,
+            "category_name": cat.name if cat else None,
+            "address": point.address,
+            "risk_level": point.risk_level,
+            "cycle_type": point.cycle_type,
+        },
+    }

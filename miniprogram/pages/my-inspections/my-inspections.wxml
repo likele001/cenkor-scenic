@@ -1,0 +1,30 @@
+<view class="container">
+  <view class="list" wx:if="{{list.length > 0}}">
+    <view class="item" wx:for="{{list}}" wx:key="id">
+      <view class="item-header">
+        <text class="point-name">{{item.point_name || '未知点位'}}</text>
+        <text class="result-tag {{item.result === 'hazard' ? 'hazard' : 'normal'}}">{{item.result === 'hazard' ? '发现隐患' : '正常'}}</text>
+      </view>
+      <view class="item-body">
+        <text class="time">{{item.created_at}}</text>
+        <text class="gps" wx:if="{{item.gps_valid}}">GPS已校验</text>
+        <text class="gps warn" wx:else>GPS未校验</text>
+      </view>
+      <view class="item-remark" wx:if="{{item.remark}}">{{item.remark}}</view>
+      <view class="item-photos" wx:if="{{item.photos.length > 0}}">
+        <image
+          wx:for="{{item.photos}}"
+          wx:for-item="photo"
+          wx:key="*this"
+          src="{{photo}}"
+          mode="aspectFill"
+          class="thumb"
+        />
+      </view>
+    </view>
+  </view>
+
+  <view class="empty" wx:else>
+    <text>暂无巡检记录</text>
+  </view>
+</view>

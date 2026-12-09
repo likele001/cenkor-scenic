@@ -73,6 +73,26 @@ async def add_point(
     return create_point(db, data)
 
 
+@router.get("/points/resolve-qr")
+async def resolve_qr(
+    token: str,
+    db: Session = Depends(get_db),
+    user: SysUser = Depends(get_current_user),
+):
+    from app.services.point_service import resolve_qr_token
+    return resolve_qr_token(db, token)
+
+
+@router.get("/points/{point_id}", response_model=PointOut)
+async def get_point(
+    point_id: int,
+    db: Session = Depends(get_db),
+    user: SysUser = Depends(get_current_user),
+):
+    from app.services.point_service import get_point_detail
+    return get_point_detail(db, point_id)
+
+
 @router.put("/points/{point_id}", response_model=PointOut)
 async def edit_point(
     point_id: int,
