@@ -1,0 +1,6 @@
+Package: cenkor-scenic
+Version: 0.1.0
+Architecture: all
+Maintainer: cenkor-scenic
+Description: 辰科景区安全巡检与台账系统
+Depends: python3, python3-pip, mysql-server, nginx

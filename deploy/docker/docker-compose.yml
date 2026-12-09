@@ -1,0 +1,54 @@
+version: "3.8"
+
+services:
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: li2345678
+      MYSQL_DATABASE: scenic
+      MYSQL_USER: scenic
+      MYSQL_PASSWORD: li2345678
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+
+  backend:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile.backend
+    ports:
+      - "8900:8900"
+    environment:
+      DATABASE_URL: mysql+pymysql://scenic:li2345678@mysql:3306/scenic
+      REDIS_URL: redis://redis:6379/0
+      STORAGE_TYPE: local
+      STORAGE_LOCAL_PATH: /www/wwwroot/cenkor-scenic/uploads
+      LOG_DIR: /www/wwwroot/cenkor-scenic/logs
+    volumes:
+      - app_data:/www/wwwroot/cenkor-scenic
+    depends_on:
+      - mysql
+      - redis
+
+  frontend:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile.frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+
+volumes:
+  mysql_data:
+  redis_data:
+  app_data:

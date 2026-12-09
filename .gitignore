@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+*.egg-info/
+dist/
+build/
+
+# Environment
+.env
+config.yaml
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Logs
+logs/
+*.log
+
+# Data
+data/
+uploads/
+
+# Node
+node_modules/
+frontend/dist/
+
+# Miniprogram
+miniprogram/miniprogram_npm/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Extensions (closed-source)
+extensions/*/
+!extensions/.gitkeep

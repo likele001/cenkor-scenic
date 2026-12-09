@@ -1,0 +1,18 @@
+server:
+  host: 0.0.0.0
+  port: 8900
+
+inspection:
+  gps_enabled: true
+  gps_radius_meters: 200
+  photo_required: false
+
+workorder:
+  default_deadline_hours: 48
+
+storage:
+  type: local
+  local_path: /www/wwwroot/cenkor-scenic/uploads
+
+backup:
+  retention_days: 30
