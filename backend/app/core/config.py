@@ -27,6 +27,10 @@ class Settings(BaseSettings):
 
     LOG_DIR: str = "/www/wwwroot/cenkor-scenic/logs"
 
+    EXTENSIONS_ENABLED: bool = True
+    EXTENSIONS_DIR: str = "/www/wwwroot/cenkor-scenic/backend/extensions"
+    EXTENSIONS_LOCAL_ALLOW: list[str] = ["team_report", "statistics_dashboard"]
+
     class Config:
         env_file = ".env"
         env_file_encoding = "utf-8"

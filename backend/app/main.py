@@ -26,6 +26,14 @@ app.add_middleware(
 app.add_exception_handler(AppException, app_exception_handler)
 app.add_exception_handler(Exception, generic_exception_handler)
 
+# 扩展宿主装配（薄宿主 + 热插拔，import 时执行）
+try:
+    from app.extension_host import mount_all, startup_host
+    mount_all(app, product="cenkor-scenic")
+    startup_host(app)
+except Exception as e:
+    _error_logger.error(f"Extension host failed: {e}")
+
 
 @app.on_event("startup")
 async def startup():
@@ -51,10 +59,6 @@ async def startup():
         _app_logger.warning("Alembic not found, skipping auto-migration (run manually: alembic upgrade head)")
     except Exception as e:
         _error_logger.error(f"Auto-migration error: {e}")
-
-    from app.plugins.loader import scan_extensions
-    extensions = scan_extensions()
-    _app_logger.info(f"Loaded {len(extensions)} extension(s)")
 
     # 种子数据（首次启动自动初始化）
     try:

@@ -43,3 +43,9 @@ Thumbs.db
 # Extensions (closed-source)
 extensions/*/
 !extensions/.gitkeep
+
+# Commercial extensions (closed-source)
+backend/extensions/*/
+!backend/extensions/.gitkeep
+frontend/src/pages/Dashboard.tsx
+frontend/src/pages/TeamReport.tsx

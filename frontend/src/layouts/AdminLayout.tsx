@@ -1,6 +1,6 @@
 import { Layout, Menu, theme } from "antd";
 import { Outlet, useNavigate, useLocation } from "react-router-dom";
-import {FileSearchOutlined, DashboardOutlined, SettingOutlined, TeamOutlined, SafetyOutlined} from "@ant-design/icons";
+import {FileSearchOutlined, DashboardOutlined, SettingOutlined, TeamOutlined, SafetyOutlined, BellOutlined} from "@ant-design/icons";
 
 const { Header, Sider, Content } = Layout;
 
@@ -8,10 +8,12 @@ const menuItems = [
   { key: "/", icon: <DashboardOutlined />, label: "首页" },
   { key: "/users", icon: <TeamOutlined />, label: "用户管理" },
   { key: "/roles", icon: <SafetyOutlined />, label: "角色权限" },
-  { key: "/inspection", icon: <FileSearchOutlined />, label: "巡检管理" },
-  { key: "/hazard", icon: <FileSearchOutlined />, label: "隐患工单" },
+  { key: "/points", icon: <FileSearchOutlined />, label: "点位管理" },
+  { key: "/hazards", icon: <FileSearchOutlined />, label: "隐患管理" },
+  { key: "/work-orders", icon: <FileSearchOutlined />, label: "工单管理" },
   { key: "/device", icon: <FileSearchOutlined />, label: "设备维保" },
   { key: "/report", icon: <FileSearchOutlined />, label: "报表台账" },
+  { key: "/notifications", icon: <BellOutlined />, label: "消息中心" },
   { key: "/settings", icon: <SettingOutlined />, label: "系统设置" },
 ];
 

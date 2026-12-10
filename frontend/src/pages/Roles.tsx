@@ -144,7 +144,7 @@ export default function RolesPage() {
         <Tree
           checkable
           checkedKeys={checkedKeys}
-          onCheck={(keys: string[]) => setCheckedKeys(keys as string[])}
+          onCheck={(keys) => setCheckedKeys(keys as string[])}
           treeData={treeData}
         />
       </Modal>

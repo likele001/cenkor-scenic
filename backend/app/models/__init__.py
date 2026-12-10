@@ -16,11 +16,13 @@ from app.models.work_order import WorkOrder, WorkOrderLog, WorkOrderRepair
 from app.models.operation_log import SysOperationLog
 from app.models.config import SysConfig
 from app.models.notification import SysNotification
+try:/n    from extensions.team_report.models import TeamReport
+except ImportError:/n    TeamReport = None
 
 __all__ = [
     "Base", "SysUser", "SysRole", "SysPermission", "sys_user_role", "sys_role_permission",
     "SysOperationLog", "SysConfig", "SysNotification", "OrgUnit",
     "PointCategory", "Point", "Inspection", "InspectionPhoto", "Hazard",
     "WorkOrder", "WorkOrderLog", "WorkOrderRepair", "Device", "DevicePlan", "DeviceRecord",
-    "FileObject", "ExportTask", "ExtLicense", "ExtEntityMeta",
+    "FileObject", "ExportTask", "ExtLicense", "ExtEntityMeta", "TeamReport",
 ]
