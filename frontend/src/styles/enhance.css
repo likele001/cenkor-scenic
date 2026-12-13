@@ -1,0 +1,209 @@
+/* ============================================================
+   山水墨青 · 增强层（动效 / 响应式 / 可访问性）
+   加载顺序：global.css 之后。所有新样式集中于此，便于维护。
+   ============================================================ */
+
+:root {
+  --ease-out: cubic-bezier(0.22, 0.8, 0.32, 1);
+  --ease-spring: cubic-bezier(0.34, 1.36, 0.64, 1);
+  --dur-fast: 160ms;
+  --dur-base: 260ms;
+  --dur-slow: 420ms;
+  --sider-width: 228px;
+  --sider-width-sm: 200px;
+  --drawer-width: 272px;
+  --z-drawer: 1001;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* ---------- 可访问性：清晰键盘焦点 ---------- */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--pine-500);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* ---------- 页面转场 ---------- */
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.995); }
+  to   { opacity: 1; transform: none; }
+}
+
+.app-content > * {
+  animation: page-in var(--dur-base) var(--ease-out) both;
+}
+
+/* ---------- 骨架屏 ---------- */
+@keyframes shimmer {
+  from { background-position: -200% 0; }
+  to   { background-position: 200% 0; }
+}
+
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--line-soft);
+}
+
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 20%, rgba(255, 255, 255, 0.72) 50%, transparent 80%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+.stat-skeleton {
+  height: 118px;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--surface);
+  box-shadow: var(--lift-1);
+}
+
+.stat-skeleton .skeleton + .skeleton { margin-top: 14px; }
+
+/* ---------- 数字滚动：等宽数字防抖动 ---------- */
+.tnum { font-variant-numeric: tabular-nums; }
+
+/* ---------- 工作台指标 ---------- */
+.metric-label {
+  font-size: 12.5px;
+  letter-spacing: 0.08em;
+  color: var(--text-2);
+  margin-bottom: 12px;
+}
+
+.metric-foot {
+  margin-top: 8px;
+  font-size: 11.5px;
+  color: var(--text-3);
+}
+
+.risk-row { display: flex; gap: 26px; }
+
+.risk-number {
+  font-family: var(--font-display);
+  font-size: 26px;
+  line-height: 1.1;
+  color: var(--ink-900);
+}
+
+.risk-number.risk-danger { color: var(--clay); }
+.risk-number.risk-warn { color: var(--amber); }
+
+.risk-label {
+  margin-top: 4px;
+  font-size: 11.5px;
+  color: var(--text-3);
+}
+
+/* ---------- 表格横滑容器 ---------- */
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.table-scroll .ant-table { min-width: 640px; }
+
+/* ---------- 内容区偏移（跟随侧栏折叠） ---------- */
+.app-shell { margin-left: var(--sider-width); transition: margin-left var(--dur-base) var(--ease-out); }
+.app-shell.is-collapsed { margin-left: 72px; }
+
+/* ---------- 汉堡 / 折叠按钮 ---------- */
+.mobile-menu-btn { display: none; }
+.desktop-collapse-btn { display: inline-flex; }
+
+/* ---------- 侧栏抽屉内容通用 ---------- */
+.sider-brand-mobile { margin: -16px -16px 8px; }
+.sider-brand-mobile .brand { height: 60px; }
+
+.drawer-sider .sider-scroll { height: calc(100vh - 60px - 68px); }
+
+/* ---------- 滚动区域手势优化 ---------- */
+.sider-scroll,
+.table-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(31, 74, 60, 0.28) transparent;
+}
+
+/* ============================================================
+   响应式断点
+   ============================================================ */
+
+/* 大屏 → 中屏：侧栏收窄、统计卡两列 */
+@media (max-width: 1199px) {
+  :root { --sider-width: var(--sider-width-sm); }
+}
+
+/* 平板：侧栏抽屉化 */
+@media (max-width: 899px) {
+  .desktop-sider { display: none !important; }
+
+  .app-shell,
+  .app-shell.is-collapsed { margin-left: 0 !important; }
+
+  .mobile-menu-btn { display: inline-flex; }
+  .desktop-collapse-btn { display: none; }
+
+  .app-header { padding: 0 16px; height: 60px; }
+  .app-content { padding: 18px 16px 32px; min-height: calc(100vh - 60px); }
+
+  .page-title { font-size: 17px; }
+  .page-sub { font-size: 10.5px; }
+
+  .app-header .header-actions .ant-btn > span { display: none; }
+  .app-header .header-actions .ant-btn { width: 34px; padding: 0; }
+}
+
+/* 手机：统计卡单列、元素全宽 */
+@media (max-width: 639px) {
+  .app-content { padding: 14px 12px 24px; }
+
+  .app-header { padding: 0 12px; }
+
+  .page-head { max-width: 60%; }
+  .page-title { font-size: 16px; }
+  .page-sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .ant-card-body { padding: 14px !important; }
+  .ant-card-head { padding: 0 14px !important; }
+
+  .stat-card { padding: 15px 16px 13px; }
+  .stat-number { font-size: 29px; }
+
+  .login-panel { padding: 28px 20px; }
+  .login-form-head h2 { font-size: 21px; }
+}
+
+/* 超窄屏 */
+@media (max-width: 399px) {
+  .header-divider { display: none; }
+  .app-header .header-actions .ant-btn:last-child { display: none; }
+}
+
+/* ---------- 动效降级：尊重系统偏好 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  .app-content > *,
+  .rise {
+    animation: none !important;
+  }
+
+  .skeleton::after { animation: none; }
+
+  .stat-card,
+  .ant-card,
+  .sider-menu .ant-menu-item,
+  .ant-btn {
+    transition: none !important;
+  }
+}
